@@ -1,0 +1,54 @@
+# Query is used for reading/fetching data.
+# In REST terms, this is similar to GET APIs.
+type Query {
+    # Returns all payments.
+    # [Payment!]! means:
+    # - outer !: the list itself will never be null
+    # - Payment!: each item inside the list will never be null
+    payments: [Payment!]!
+
+    # Returns one payment by id.
+    # ID! means id is required and cannot be null.
+    # Return type Payment has no !, so it can return null
+    # if no payment exists for the given id.
+    payment(id: ID!): Payment
+}
+
+# Mutation is used for changing data.
+# In REST terms, this is similar to POST, PUT, PATCH, or DELETE APIs.
+type Mutation {
+    # Creates a new payment.
+    # input is required because of CreatePaymentInput!
+    # Returns the created Payment, and Payment! means response cannot be null.
+    createPayment(input: CreatePaymentInput!): Payment!
+}
+
+# Payment is the response/output type.
+# This is the shape of payment data returned from queries and mutations.
+type Payment {
+    # Unique payment id.
+    # ID! means this field is required and cannot be null.
+    id: ID!
+
+    # Customer name for this payment.
+    # String! means this field is required and cannot be null.
+    customerName: String!
+
+    # Payment amount.
+    # Float! means this field is required and cannot be null.
+    amount: Float!
+
+    # Current payment status, for example: CREATED, SUCCESS, FAILED.
+    # String! means this field is required and cannot be null.
+    status: String!
+}
+
+# CreatePaymentInput is the request/input type.
+# Input types are used for arguments sent by the client.
+input CreatePaymentInput {
+    # Customer name is required.
+    customerName: String!
+
+    # Payment amount is required.
+    amount: Float!
+}
