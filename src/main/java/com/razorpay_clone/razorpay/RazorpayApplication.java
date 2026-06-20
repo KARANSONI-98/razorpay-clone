@@ -1,4 +1,4 @@
-package razorpay_clone.razorpay;
+package com.razorpay_clone.razorpay;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
